@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Lab — a React + TypeScript page builder</title>
+    <meta
+      name="description"
+      content="A small visual page builder written in React and TypeScript: drag blocks, edit them, undo anything, and watch the live preview. Part of Austin Croucher's portfolio."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Use the theme chosen on the portfolio before first paint. A ?theme=dark or ?theme=light
+      // link overrides it for that visit without being saved.
+      (function () {
+        try {
+          var asked = new URLSearchParams(location.search).get('theme');
+          var saved = localStorage.getItem('theme');
+          var theme = asked === 'light' || asked === 'dark' ? asked : saved;
+          if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Page Lab needs JavaScript.</noscript>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>
