@@ -121,10 +121,9 @@ function Case({ project, number, onOpen }) {
               key={item.href}
               className={`button${item.variant === 'outline' ? '' : ' button--solid'}`}
               href={item.href}
-              target="_blank"
-              rel="noreferrer"
+              {...(item.href.startsWith('/') ? {} : { target: '_blank', rel: 'noreferrer' })}
             >
-              {item.label} <span aria-hidden="true">↗</span>
+              {item.label} <span aria-hidden="true">{item.href.startsWith('/') ? '→' : '↗'}</span>
             </a>
           ))}
         </div>
@@ -150,8 +149,8 @@ function Case({ project, number, onOpen }) {
 export default function Work({ onOpen }) {
   return (
     <section className="section container" id="work">
-      <SectionHead index="01" label="Selected work" title="Five things I’ve built.">
-        A content-driven site on the stack I want to work in, a web app my household depends on, and three games that keep my systems thinking honest.
+      <SectionHead index="01" label="Selected work" title="Seven things I’ve built.">
+        A content-driven site on the stack I want to work in, a React app you can use right here, a web app my household depends on, and three games that keep my systems thinking honest.
       </SectionHead>
       {projects.map((project, i) => (
         <Case key={project.id} project={project} number={`0${i + 1}`} onOpen={onOpen} />

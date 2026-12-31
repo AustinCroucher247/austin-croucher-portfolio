@@ -13,6 +13,9 @@ import studioHome from '../assets/studio-home.webp';
 import studioAshes from '../assets/studio-ashes.webp';
 import studioHollow from '../assets/studio-hollow.webp';
 import studioPost from '../assets/studio-post.webp';
+import labLight from '../assets/lab-light.webp';
+import labDark from '../assets/lab-dark.webp';
+import labPhone from '../assets/lab-phone.webp';
 import secondCity from '../assets/second-city.webp';
 import secondTide from '../assets/second-tide.webp';
 import secondFarm from '../assets/second-farm.webp';
@@ -135,6 +138,61 @@ export const projects = [
       { title: 'Webhook', text: 'Publishing expires the tagged cache.' },
       { title: 'Next.js on Vercel', text: 'Static pages per A/B bucket, rebuilt on demand.' },
       { title: 'Cohere Rerank', text: 'Ranks results by meaning when a visitor searches.' },
+    ],
+  },
+  {
+    id: 'page-lab',
+    title: 'Page Lab',
+    kind: 'Web app · React + TypeScript',
+    year: '2026',
+    status: 'Live · open it and try it',
+    summary:
+      'A visual page builder that runs in your browser. Add blocks, drag them into order, edit them in a form, and watch the page rebuild beside you.',
+    body:
+      'I built it to show how I structure a real React app: a small typed state layer with undo and redo, a schema-driven editor, and a preview that only re-renders the block you are touching. Tick "Show re-renders" in the toolbar and type in any field to watch it happen.',
+    links: [{ label: 'Open Page Lab', href: '/lab/' }],
+    stats: [
+      { value: 41, label: 'automated tests' },
+      { value: 5, label: 'block types, fully typed' },
+      { value: 1, label: 'block re-rendered per keystroke' },
+      { value: 100, label: 'undo steps kept' },
+    ],
+    highlights: [
+      {
+        title: 'Undo that groups what you meant',
+        text: 'History is a reducer, so every change can be undone. Typing a sentence is one step rather than forty, and a block you drag is one step however far it moved.',
+      },
+      {
+        title: 'Types that follow the data',
+        text: 'Blocks are a discriminated union, and the editor’s field setters are generic over the block they edit. Setting a hero’s alt text on a quote block is a compile error, not a bug report.',
+      },
+      {
+        title: 'Only the block you touch re-renders',
+        text: 'Blocks are immutable and memoised, and the preview reads a deferred copy of the page, so typing stays responsive while the page catches up. A live counter on each block proves it.',
+      },
+      {
+        title: 'Accessible without a mouse',
+        text: 'Every drag has a keyboard twin: focus a block and press Alt with an arrow to move it, and a live region says where it landed. The preview, dialog and tabs are all operable by keyboard.',
+      },
+      {
+        title: 'Publishing checks before it ships',
+        text: 'Missing alt text, broken links, overlong headings and an empty page are flagged on the block, in the outline and in a checklist you can click through to fix.',
+      },
+    ],
+    stack: ['React 18', 'TypeScript', 'Vite', 'Vitest', 'Testing Library', 'Container queries', 'CSS'],
+    media: {
+      type: 'gallery',
+      images: [
+        { src: labLight, caption: 'Blocks on the left, live preview in the middle, a typed form on the right', alt: 'Page Lab in light mode: a block palette and outline, a preview of a studio landing page, and the hero block’s fields.' },
+        { src: labDark, caption: 'The editor follows the site’s theme; the page you build stays its own', alt: 'Page Lab in dark mode with the same layout.' },
+        { src: labPhone, caption: 'On a phone the three panes become tabs', alt: 'Page Lab on a phone, showing Build, Preview and Edit block tabs.' },
+      ],
+    },
+    flow: [
+      { title: 'Reducer', text: 'One pure function owns the page and its undo history.' },
+      { title: 'Inspector', text: 'Typed fields edit the selected block; the preview reads a deferred copy.' },
+      { title: 'Checks', text: 'Validation runs on every change and links back to the fix.' },
+      { title: 'Storage', text: 'Saved locally; JSON import validates before replacing anything.' },
     ],
   },
   {
