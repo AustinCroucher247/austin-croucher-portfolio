@@ -150,8 +150,8 @@ function Case({ project, number, onOpen }) {
 export default function Work({ onOpen }) {
   return (
     <section className="section container" id="work">
-      <SectionHead index="01" label="Selected work" title="Four things I’ve built.">
-        A content-driven site on the stack I want to work in, a web app my household depends on, and two games that keep my systems thinking honest.
+      <SectionHead index="01" label="Selected work" title="Five things I’ve built.">
+        A content-driven site on the stack I want to work in, a web app my household depends on, and three games that keep my systems thinking honest.
       </SectionHead>
       {projects.map((project, i) => (
         <Case key={project.id} project={project} number={`0${i + 1}`} onOpen={onOpen} />
