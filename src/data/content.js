@@ -13,6 +13,16 @@ import studioHome from '../assets/studio-home.webp';
 import studioAshes from '../assets/studio-ashes.webp';
 import studioHollow from '../assets/studio-hollow.webp';
 import studioPost from '../assets/studio-post.webp';
+import secondCity from '../assets/second-city.webp';
+import secondTide from '../assets/second-tide.webp';
+import secondFarm from '../assets/second-farm.webp';
+import secondBuild from '../assets/second-build.webp';
+import secondTrade from '../assets/second-trade.webp';
+import secondStorm from '../assets/second-storm.webp';
+import secondBattle from '../assets/second-battle.webp';
+import secondArrival from '../assets/second-arrival.webp';
+import secondBelt from '../assets/second-belt.webp';
+import trailerSecond from '../assets/trailer-second-ascent.webp';
 import hollowCorridor from '../assets/hollow-corridor.webp';
 import hollowRedLight from '../assets/hollow-red-light.webp';
 import hollowRoom from '../assets/hollow-room.webp';
@@ -36,6 +46,19 @@ const hollowShots = [
   { src: hollowCage, caption: 'The records cage', alt: 'Filing cabinets behind a barred cage in the archive.' },
   { src: hollowInventory, caption: 'Inventory, with the heartbeat monitor', alt: 'The inventory screen showing a flashlight, its description and a heartbeat line reading caution.' },
   { src: hollowKeypad, caption: 'A locker keypad puzzle', alt: 'A flashlight beam on a keypad fitted to a metal locker.' },
+];
+
+// In-engine captures of Second Ascent, filmed by the game's own trailer mode.
+const secondShots = [
+  { src: secondCity, caption: 'The city at dusk', alt: 'A coastal city of white modular buildings with lit windows at dusk, below red cliffs.' },
+  { src: secondArrival, caption: 'Arriving at the old dock', alt: 'A small ship heading for a green island with a broken dock and an old rocket behind it.' },
+  { src: secondBuild, caption: 'Planning the streets', alt: 'The city from above with the build bar, stores and tide clock on screen.' },
+  { src: secondFarm, caption: 'Grain farms and their fields', alt: 'Golden grain fields behind wooden fences, with a row of white farm buildings.' },
+  { src: secondTide, caption: 'Low tide around the docks', alt: 'Docks standing on bare sand while the sea is out, with the city behind.' },
+  { src: secondStorm, caption: 'A storm tide coming over the beach', alt: 'Rough grey water and rain around fishing piers and buildings.' },
+  { src: secondTrade, caption: 'Trading with Saltmarket', alt: 'The trading panel of a neighbouring island, listing goods and prices.' },
+  { src: secondBattle, caption: 'War at sea, with cargo ships standing in for warships', alt: 'Ships with lit cabins fighting off a neighbouring harbour at dusk.' },
+  { src: secondBelt, caption: 'A look ahead: pods and tubes in the asteroid belt', alt: 'Glowing domes joined by glass tubes on a grey asteroid.' },
 ];
 
 export const profile = {
@@ -162,6 +185,53 @@ export const projects = [
       { title: 'Firestore', text: 'One shared store. Changes reach the other phone live.' },
       { title: 'Assistant', text: 'LLM calls return tool results that render as cards.' },
     ],
+  },
+  {
+    id: 'second-ascent',
+    title: 'Second Ascent',
+    kind: 'Game · Unity',
+    year: '2026',
+    status: 'In development',
+    summary:
+      'A sci-fi city builder on a tidal coast. Twenty settlers land beside somebody else’s old rocket and build the city that will finish the job.',
+    body:
+      'You start with one old ship and a dock that mostly still stands. From there it is production chains, happier homes, sea routes between islands, and neighbours who will trade with you, buy your shares or send warships. The asteroid belt is the way back up, and the part I am still building.',
+    highlights: [
+      {
+        title: 'The sea is a system',
+        text: 'The tide moves the waterline through the town. Very low water bares salvage you can send a crew for, and storm tides soak anything on the beach you did not sandbag.',
+      },
+      {
+        title: 'Nothing is free of the chain',
+        text: 'Grain becomes flour, then bread, then a home that grows into the next tier. Every building says what it is waiting for, and why.',
+      },
+      {
+        title: 'Neighbours with opinions',
+        text: 'Three rival islands remember how you treat them. You can trade, take requests, buy them out share by share, or fight for the harbour.',
+      },
+      {
+        title: 'The game tests itself',
+        text: 'The built game plays itself through scripted towns, wars and storms, and checks the results before a change is kept. The same tooling flew the cameras for the trailer.',
+      },
+    ],
+    stack: ['Unity 6', 'C#', 'URP', 'UI Toolkit', 'Meshy', 'ElevenLabs', 'Gemini', 'Claude Code'],
+    trailer: {
+      src: '/media/second-ascent-trailer.mp4',
+      poster: trailerSecond,
+      length: '0:55',
+      sound: true,
+      alt: 'Second Ascent trailer: a colony of lit domes and tubes on an asteroid, under the words Take back the sky.',
+    },
+    stats: [
+      { value: 137, label: 'C# scripts' },
+      { value: 14, suffix: 'k', label: 'lines of C#' },
+      { value: 30, label: 'automated playthroughs' },
+      { value: 7, label: 'islands to find' },
+    ],
+    media: {
+      type: 'gallery',
+      images: secondShots,
+    },
   },
   {
     id: 'ashes-to-orbit',
