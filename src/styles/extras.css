@@ -658,3 +658,278 @@ kbd {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* ---------- More projects: card grid ---------- */
+
+.more {
+  padding-block: clamp(36px, 5vw, 56px) 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.more > .eyebrow {
+  margin-bottom: 22px;
+}
+
+.more__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 18px;
+}
+
+.pcard {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 12px 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.3s var(--ease);
+}
+
+.pcard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.pcard:hover,
+.pcard:focus-visible {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+}
+
+.pcard:hover::before {
+  opacity: 1;
+}
+
+.pcard__cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 8px;
+  border-radius: calc(var(--radius-lg) - 8px);
+}
+
+.pcard__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.pcard:hover .pcard__cover img {
+  transform: scale(1.05);
+}
+
+.pcard__play {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(10, 10, 8, 0.7)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 60% no-repeat;
+}
+
+.pcard__meta {
+  padding-inline: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pcard__title {
+  padding-inline: 4px;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.pcard__summary {
+  display: -webkit-box;
+  padding-inline: 4px;
+  overflow: hidden;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.pcard__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding-inline: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.pcard__open {
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+/* ---------- Project dialog ---------- */
+
+.case-dialog {
+  width: min(1100px, 94vw);
+  max-height: 94vh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.case-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-in 0.32s var(--ease);
+}
+
+.case-dialog::backdrop {
+  background: rgba(8, 8, 6, 0.7);
+  backdrop-filter: blur(6px);
+}
+
+.case-dialog__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.case-dialog__bar strong {
+  flex: 1;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.case-dialog__bar strong span {
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.case-dialog__bar button {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.case-dialog__bar button:hover {
+  border-color: var(--ink);
+}
+
+.case-dialog__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(18px, 3vw, 36px);
+  overscroll-behavior: contain;
+}
+
+/* Inside the dialog the study is already on screen, so nothing waits to be revealed. */
+.reveal-ready .case-dialog [data-reveal],
+.reveal-ready .case-dialog [data-reveal] li {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.case--dialog {
+  padding-block: 0 12px;
+  border-top: 0;
+}
+
+.case--dialog .case__title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+/* ---------- Live page vitals ---------- */
+
+.vitals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 28px;
+  margin-top: clamp(32px, 5vw, 56px);
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.vitals__title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.vitals dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.vitals dt {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.vitals dd {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.vitals [data-ok='true'] dd::after {
+  content: ' ●';
+  color: var(--ok);
+  font-size: 0.6rem;
+}
+
+.vitals [data-ok='false'] dd::after {
+  content: ' ●';
+  color: var(--accent);
+  font-size: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard,
+  .pcard__cover img {
+    transition: none;
+  }
+}

@@ -8,7 +8,7 @@ const jump = (id) => () => document.getElementById(id)?.scrollIntoView();
  * Ctrl/Cmd + K (or "/") opens a searchable list of everything the site can do:
  * jump to a section, launch a game, grab the résumé, copy the email, flip the theme.
  */
-export default function CommandPalette({ open, onClose, onOpenMedia, onToast }) {
+export default function CommandPalette({ open, onClose, onOpenMedia, onOpenCase, onToast }) {
   const dialogRef = useRef(null);
   const inputRef = useRef(null);
   const [query, setQuery] = useState('');
@@ -16,7 +16,7 @@ export default function CommandPalette({ open, onClose, onOpenMedia, onToast }) 
 
   const commands = useMemo(
     () => [
-      ...projects.map((project) => ({ group: 'Work', label: project.title, hint: project.kind, run: jump(project.id) })),
+      ...projects.map((project) => ({ group: 'Work', label: project.title, hint: project.kind, run: project.featured ? jump(project.id) : () => onOpenCase(project.id) })),
       { group: 'Work', label: 'Retro Rumble', hint: 'Earlier work', run: jump('earlier') },
       ...projects
         .filter((project) => project.trailer)
@@ -32,6 +32,7 @@ export default function CommandPalette({ open, onClose, onOpenMedia, onToast }) 
         hint: 'Opens the game',
         run: () => onOpenMedia({ type: 'game', ...game }),
       })),
+      { group: 'Do', label: 'Try Page Lab', hint: 'React app', run: () => { window.location.href = '/lab/'; } },
       { group: 'Go to', label: 'Experience', run: jump('experience') },
       { group: 'Go to', label: 'About', run: jump('about') },
       { group: 'Go to', label: 'Contact', run: jump('contact') },
@@ -54,7 +55,7 @@ export default function CommandPalette({ open, onClose, onOpenMedia, onToast }) 
       { group: 'Links', label: 'LinkedIn', hint: '↗', run: () => window.open(profile.linkedin, '_blank', 'noopener') },
       { group: 'Links', label: 'GitHub', hint: '↗', run: () => window.open(profile.github, '_blank', 'noopener') },
     ],
-    [onOpenMedia, onToast]
+    [onOpenMedia, onOpenCase, onToast]
   );
 
   const matches = useMemo(() => {

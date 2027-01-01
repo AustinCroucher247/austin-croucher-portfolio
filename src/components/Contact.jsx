@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { profile } from '../data/content.js';
+import PageVitals from './PageVitals.jsx';
 
 const clock = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' });
 
@@ -40,6 +41,8 @@ export default function Contact({ onToast }) {
             Copy
           </button>
         </div>
+
+        <PageVitals />
 
         <div className="contact__foot">
           <ul className="contact__links">

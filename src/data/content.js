@@ -87,9 +87,13 @@ export const facts = [
  *   'images' – a lead image plus supporting screenshots
  *   'video'  – a muted, looping clip
  */
+/** The picture that stands for a project on its card. */
+export const coverOf = (project) => project.trailer?.poster ?? project.media?.images?.[0]?.src;
+
 export const projects = [
   {
     id: 'night-shift-games',
+    featured: true,
     title: 'Night Shift Games',
     kind: 'Web · Next.js + Sanity',
     year: '2026',
@@ -142,6 +146,7 @@ export const projects = [
   },
   {
     id: 'page-lab',
+    featured: true,
     title: 'Page Lab',
     kind: 'Web app · React + TypeScript',
     year: '2026',
